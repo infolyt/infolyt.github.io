@@ -1,0 +1,246 @@
+cat > index.html << 'EOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infolyt — Complete filesystem intelligence</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0a0f1e;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #38bdf8;
+      letter-spacing: -0.5px;
+    }
+
+    nav a {
+      color: #94a3b8;
+      text-decoration: none;
+      margin-left: 2rem;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: #e2e8f0; }
+
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    .badge {
+      background: #0f172a;
+      border: 1px solid #1e3a5f;
+      color: #38bdf8;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 span { color: #38bdf8; }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: #94a3b8;
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 0.75rem 1.75rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: #38bdf8;
+      color: #0a0f1e;
+    }
+
+    .btn-primary:hover { background: #7dd3fc; }
+
+    .btn-secondary {
+      background: transparent;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+    }
+
+    .btn-secondary:hover { border-color: #38bdf8; color: #38bdf8; }
+
+    .install {
+      margin-top: 3rem;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 1rem 1.5rem;
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-size: 0.9rem;
+      color: #7dd3fc;
+    }
+
+    .install span { color: #475569; margin-right: 0.5rem; }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      width: 100%;
+      margin-top: 4rem;
+    }
+
+    .feature {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: left;
+    }
+
+    .feature-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+
+    .feature h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #e2e8f0;
+    }
+
+    .feature p { font-size: 0.9rem; color: #64748b; line-height: 1.6; }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #334155;
+      font-size: 0.85rem;
+      border-top: 1px solid #1e293b;
+    }
+
+    footer a { color: #475569; text-decoration: none; }
+    footer a:hover { color: #38bdf8; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">⬡ Infolyt</div>
+    <nav>
+      <a href="https://github.com/infolyt/infolyt">GitHub</a>
+      <a href="https://docs.infolyt.dev">Docs</a>
+      <a href="https://crates.io/crates/infolyt">crates.io</a>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="badge">Open Source · Apache 2.0 · Written in Rust</div>
+
+    <h1>Complete <span>filesystem</span><br/>intelligence.</h1>
+
+    <p class="subtitle">
+      Infolyt indexes every file on your system, detects true file types,
+      finds duplicates at blazing speed, and organises your drive — all
+      running quietly in the background.
+    </p>
+
+    <div class="actions">
+      <a href="https://github.com/infolyt/infolyt" class="btn btn-primary">
+        Get Started →
+      </a>
+      <a href="https://docs.infolyt.dev" class="btn btn-secondary">
+        Read the Docs
+      </a>
+    </div>
+
+    <div class="install">
+      <span>$</span>cargo install infolyt
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <h3>Blazing Fast</h3>
+        <p>Scans 500,000+ files per minute using parallel processing with Rayon.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔍</div>
+        <h3>True Type Detection</h3>
+        <p>Detects file types via magic bytes — never trusts file extensions.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔐</div>
+        <h3>Multi-Tier Hashing</h3>
+        <p>XXH3 partial hash → BLAKE3 full hash. Only hashes what it needs to.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🧠</div>
+        <h3>Smart Recommendations</h3>
+        <p>Rule-based organisation suggestions. Optional LLM-powered mode.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🗂️</div>
+        <h3>Safe by Design</h3>
+        <p>Quarantine before delete. Every operation is logged and reversible.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🌍</div>
+        <h3>Cross Platform</h3>
+        <p>Windows, macOS, and Linux. Native GUI and full-featured CLI.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>
+      Built with ♥ by <a href="https://github.com/infolyt">Infolyt</a> ·
+      <a href="https://github.com/infolyt/infolyt/blob/main/LICENSE">Apache 2.0</a> ·
+      <a href="https://twitter.com/infolytInc">@infolytInc</a>
+    </p>
+  </footer>
+
+</body>
+</html>
